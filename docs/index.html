@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD beadandó — DVXH78</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e3eaf2 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    main {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(31, 78, 121, 0.08);
+      padding: 3rem;
+      max-width: 640px;
+      width: 100%;
+    }
+    .badge {
+      display: inline-block;
+      background: #e7f1fb;
+      color: #1F4E79;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 2.25rem; color: #1F4E79; margin-bottom: 0.75rem; }
+    .lead { font-size: 1.1rem; color: #4b5563; margin-bottom: 2rem; }
+    .info {
+      background: #f9fafb;
+      border-left: 4px solid #2E74B5;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .info div { display: flex; justify-content: space-between; gap: 1rem; }
+    .label { color: #6b7280; font-size: 0.9rem; }
+    .value { color: #111827; font-weight: 600; font-size: 0.95rem; }
+    .steps h2 { font-size: 1.2rem; color: #1F4E79; margin-bottom: 0.75rem; }
+    .steps ol { padding-left: 1.25rem; color: #374151; }
+    .steps li { margin-bottom: 0.4rem; }
+    code {
+      background: #f1f5f9;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-family: Consolas, "SF Mono", Menlo, monospace;
+      font-size: 0.9em;
+      color: #1F4E79;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">GitHub Actions → GitHub Pages</div>
+    <h1>Sikeres deploy!</h1>
+    <p class="lead">
+      Ezt az oldalt egy GitHub Actions workflow telepítette
+      közvetlenül a forrásrepository <code>main</code> ágáról.
+    </p>
+
+    <section class="info">
+      <div><span class="label">Neptun-kód</span><span class="value">DVXH78</span></div>
+      <div><span class="label">Tárgy</span><span class="value">Felhőszolgáltatások és CI/CD</span></div>
+      <div><span class="label">Workflow</span><span class="value">.github/workflows/deploy.yml</span></div>
+    </section>
+
+    <section class="steps">
+      <h2>Mit csinált a pipeline?</h2>
+      <ol>
+        <li><code>actions/checkout@v4</code> — kicheckoutolta a repót</li>
+        <li><code>actions/configure-pages@v5</code> — beállította a Pages environmentet</li>
+        <li><code>actions/upload-pages-artifact@v3</code> — feltöltötte a <code>docs/</code> tartalmát artifactként</li>
+        <li><code>actions/deploy-pages@v4</code> — publikálta az artifactot a GitHub Pages-re</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Build: <span id="ts"></span></p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('ts').textContent = new Date().toLocaleString('hu-HU');
+  </script>
+</body>
+</html>
